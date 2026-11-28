@@ -76,9 +76,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('84 BPM'), findsOneWidget);
-      expect(find.text('Ajustes'), findsOneWidget);
+      expect(find.byTooltip('Ajustes'), findsOneWidget);
 
-      await tester.tap(find.text('Ajustes'));
+      await tester.tap(find.byTooltip('Ajustes'));
       await tester.pumpAndSettle();
 
       expect(find.text('Ajustes de Metrónomo'), findsOneWidget);

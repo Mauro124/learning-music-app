@@ -141,9 +141,11 @@ class _HomeScreenState extends State<HomeScreen> {
     final challenges = context.select<ChallengesCommander, List<PeerChallenge>>(
       (c) => c.state.challenges,
     );
-    final pendingChallenge = challenges.where((c) => !c.isCompleted).isNotEmpty
-        ? challenges.firstWhere((c) => !c.isCompleted)
-        : challenges.first;
+    final PeerChallenge? pendingChallenge = challenges.isEmpty
+        ? null
+        : (challenges.where((c) => !c.isCompleted).isNotEmpty
+              ? challenges.firstWhere((c) => !c.isCompleted)
+              : challenges.first);
 
     return Scaffold(
       body: SafeArea(
@@ -285,47 +287,50 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: AppSpacing.md),
             const AdBannerSlot(),
-            const SizedBox(height: AppSpacing.md),
-            Text('Desafíos de compañeros', style: textTheme.titleLarge),
-            const SizedBox(height: AppSpacing.sm),
-            OrganicCard(
-              backgroundColor: colors.challenges.surface,
-              borderColor: colors.challenges.accent.withValues(alpha: 0.25),
-              onTap: () => context.push('/challenge/${pendingChallenge.code}'),
-              semanticLabel:
-                  'Desafío de ${pendingChallenge.authorName}, código ${pendingChallenge.code}',
-              child: Row(
-                children: [
-                  const ModuleAccentBadge(module: MusicModule.challenges),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${pendingChallenge.authorName} te envió un dictado',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          '${pendingChallenge.title} · Código ${pendingChallenge.code}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: textTheme.bodyMedium,
-                        ),
-                      ],
+            if (pendingChallenge != null) ...[
+              const SizedBox(height: AppSpacing.md),
+              Text('Desafíos de compañeros', style: textTheme.titleLarge),
+              const SizedBox(height: AppSpacing.sm),
+              OrganicCard(
+                backgroundColor: colors.challenges.surface,
+                borderColor: colors.challenges.accent.withValues(alpha: 0.25),
+                onTap: () =>
+                    context.push('/challenge/${pendingChallenge.code}'),
+                semanticLabel:
+                    'Desafío de ${pendingChallenge.authorName}, código ${pendingChallenge.code}',
+                child: Row(
+                  children: [
+                    const ModuleAccentBadge(module: MusicModule.challenges),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${pendingChallenge.authorName} te envió un dictado',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '${pendingChallenge.title} · Código ${pendingChallenge.code}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.bodyMedium,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 16,
-                    color: colors.challenges.accent,
-                  ),
-                ],
+                    Icon(
+                      Icons.arrow_forward_ios_rounded,
+                      size: 16,
+                      color: colors.challenges.accent,
+                    ),
+                  ],
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),

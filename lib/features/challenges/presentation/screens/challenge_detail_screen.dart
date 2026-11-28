@@ -235,13 +235,15 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
   Widget build(BuildContext context) {
     final colors = context.appColors;
     final textTheme = Theme.of(context).textTheme;
-    final challenges = context.select<ChallengesCommander, List<PeerChallenge>>(
-      (c) => c.state.challenges,
+    final challenge = context.select<ChallengesCommander, PeerChallenge?>(
+      (c) => c.findByCode(widget.code),
     );
-    final challenge = challenges.firstWhere(
-      (c) => c.code.toUpperCase() == widget.code.toUpperCase(),
-      orElse: () => challenges.first,
-    );
+    if (challenge == null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Desafío')),
+        body: const Center(child: Text('Desafío no encontrado.')),
+      );
+    }
 
     _ensureInit(challenge);
 

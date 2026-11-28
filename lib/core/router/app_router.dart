@@ -109,9 +109,8 @@ GoRouter createAppRouter() {
       GoRoute(
         parentNavigatorKey: rootNavigatorKey,
         path: '/challenge/:code',
-        builder: (context, state) => ChallengeDetailScreen(
-          code: state.pathParameters['code'] ?? 'SOL-482',
-        ),
+        builder: (context, state) =>
+            ChallengeDetailScreen(code: state.pathParameters['code'] ?? ''),
       ),
     ],
   );

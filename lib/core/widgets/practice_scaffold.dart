@@ -84,7 +84,8 @@ class PracticeScaffold extends StatelessWidget {
                     Semantics(
                       button: true,
                       label: 'Ajustes',
-                      child: TextButton.icon(
+                      child: IconButton.filledTonal(
+                        tooltip: 'Ajustes',
                         onPressed: () {
                           HapticFeedback.lightImpact();
                           showOrganicBottomSheet<void>(
@@ -103,17 +104,11 @@ class PracticeScaffold extends StatelessWidget {
                             ),
                           );
                         },
-                        style: TextButton.styleFrom(
+                        style: IconButton.styleFrom(
                           backgroundColor: colors.surfaceMuted,
                           foregroundColor: colors.inkPrimary,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.md,
-                            vertical: AppSpacing.sm,
-                          ),
-                          shape: const StadiumBorder(),
                         ),
-                        icon: const Icon(Icons.tune_rounded, size: 18),
-                        label: const Text('Ajustes'),
+                        icon: const Icon(Icons.tune_rounded),
                       ),
                     ),
                 ],

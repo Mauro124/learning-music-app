@@ -709,57 +709,59 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
             ),
             const SizedBox(height: AppSpacing.lg),
             const AdBannerSlot(),
-            const SizedBox(height: AppSpacing.lg),
-            Text('Recibidos y enviados', style: textTheme.titleLarge),
-            const SizedBox(height: AppSpacing.md),
-            ...challenges.map((c) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                child: OrganicCard(
-                  onTap: () {
-                    HapticFeedback.lightImpact();
-                    context.push('/challenge/${c.code}');
-                  },
-                  child: Row(
-                    children: [
-                      const ModuleAccentBadge(module: MusicModule.challenges),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '${c.title} · ${c.code}',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: textTheme.titleMedium,
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              c.isCompleted
-                                  ? 'Completado (${c.completedAccuracy}% · ${c.completedSeconds ?? 0}s)'
-                                  : 'De ${c.authorName} · ${c.meterOrKeyLabel} · ${c.voiceCount}v',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: textTheme.bodyMedium,
-                            ),
-                          ],
+            if (challenges.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.lg),
+              Text('Recibidos y enviados', style: textTheme.titleLarge),
+              const SizedBox(height: AppSpacing.md),
+              ...challenges.map((c) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                  child: OrganicCard(
+                    onTap: () {
+                      HapticFeedback.lightImpact();
+                      context.push('/challenge/${c.code}');
+                    },
+                    child: Row(
+                      children: [
+                        const ModuleAccentBadge(module: MusicModule.challenges),
+                        const SizedBox(width: AppSpacing.md),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${c.title} · ${c.code}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                c.isCompleted
+                                    ? 'Completado (${c.completedAccuracy}% · ${c.completedSeconds ?? 0}s)'
+                                    : 'De ${c.authorName} · ${c.meterOrKeyLabel} · ${c.voiceCount}v',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textTheme.bodyMedium,
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      Icon(
-                        c.isCompleted
-                            ? Icons.check_circle_rounded
-                            : Icons.arrow_forward_ios_rounded,
-                        size: 18,
-                        color: c.isCompleted
-                            ? colors.melodic.accent
-                            : colors.challenges.accent,
-                      ),
-                    ],
+                        Icon(
+                          c.isCompleted
+                              ? Icons.check_circle_rounded
+                              : Icons.arrow_forward_ios_rounded,
+                          size: 18,
+                          color: c.isCompleted
+                              ? colors.melodic.accent
+                              : colors.challenges.accent,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              );
-            }),
+                );
+              }),
+            ],
           ],
         ),
       ),
