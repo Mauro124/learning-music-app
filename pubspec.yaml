@@ -1,0 +1,41 @@
+name: audioperspectiva_app
+description: "Aplicación móvil de Audioperceptiva y Entrenamiento Auditivo con diseño orgánico y cálido."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  meta: ^1.16.0
+  cupertino_icons: ^1.0.8
+
+  # Fase 1 — Design System, Estado, Navegación y Persistencia
+  flutter_commander: ^1.1.0
+  go_router: ^14.8.1
+  google_fonts: ^6.2.1
+  flutter_svg: ^2.0.17
+  shared_preferences: ^2.5.2
+
+  # Fase 2 — Síntesis de Audio Polifónica + Micrófono PCM / Pitch Detection
+  audioplayers: ^6.1.0
+  record: ^7.0.0
+  permission_handler: ^11.4.0
+
+  # Fase 6 — Compartir desafíos y Publicidad
+  share_plus: ^10.1.4
+  google_mobile_ads: ^9.0.0
+  flutter_local_notifications: ^18.0.1
+  timezone: ^0.10.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
