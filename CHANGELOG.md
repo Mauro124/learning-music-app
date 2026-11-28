@@ -1,26 +1,29 @@
 # Changelog
 
-Todos los cambios notables de este proyecto se documentan en este archivo.
+All notable changes to this project are documented in this file.
 
-El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.0.0] - 2026-11-28
 
 ### Added
-- **Módulos de entrenamiento auditivo**: Dictados Melódicos (1–3 voces), Dictados Rítmicos (simples y compuestos, silencios reales y puntillo), Entonación Vocal (detector YIN en vivo con Orbe Magnético y Río de afinación), Intervalos (piano táctil continuo y series de 10+), Escalas y Modos (construcción por `T`/`ST`/`1½T` y velocidad de escucha), Enlaces de Acordes (4 voces, cifrado romano en mayúsculas y círculo de quintas con relativas) y Metrónomo Espacial.
-- **Desafíos y Agenda**: sistema de desafíos compartibles vía Base64URL (`ChallengesCommander`) y calendario de estudio con metas diarias, racha y notificaciones locales (`PracticeCommander`).
-- **Síntesis de audio y micrófono**: motor `PcmWavSynth` con timbres configurables (piano acústico, piano eléctrico, órgano cálido) y detección vocal YIN.
-- **Assets promocionales**: icono, feature graphic, capturas de Play Store y flyers A5/A4 v2 con código QR en `play_store_assets/`.
-- **Tests unitarios y de widgets**: cobertura de motores musicales, `ThemeCommander`, `PracticeCommander`, `ChallengesCommander`, casos de uso de dominio y navegación principal.
+- **Ear training modules**: Melodic Dictation (1–3 voices), Rhythmic Dictation (simple and compound meters, real rests and dotted values), Vocal Intonation (live YIN detector with Magnetic Orb and Tuning River), Intervals (continuous touch piano and series of 10+), Scales and Modes (build by `T`/`ST`/`1½T` and listening speed), Chord Progressions (4 voices, uppercase Roman numerals and circle of fifths with relative keys) and Spatial Metronome.
+- **Challenges and agenda**: shareable challenges via Base64URL (`ChallengesCommander`) and a study calendar with daily goals, streak and local notifications (`PracticeCommander`).
+- **Audio synthesis and microphone**: `PcmWavSynth` engine with configurable timbres (acoustic piano, electric piano, warm organ) and YIN vocal detection.
+- **Promotional assets**: icon, feature graphic, Play Store screenshots and A5/A4 v2 street flyers with QR code in `play_store_assets/`.
+- **Unit and widget tests**: coverage for music engines, `ThemeCommander`, `PracticeCommander`, `ChallengesCommander`, domain use cases and main navigation.
 
 ### Changed
-- **Manejo de estado y arquitectura**: migración completa de `flutter_riverpod` a **`flutter_commander` (`^1.1.0`)** con separación granular por archivo en capas `domain` (`entities`, `repositories`, `usecases`), `data` (`repositories`) y `presentation` (`commander`, `state`, `intents`, `effects`, `commands`).
-- **Consistencia de UI**:
-  - Reducción de padding en `OrganicCard` (`16px` horizontal × `14px` vertical) y ajuste de espaciado en `HomeScreen`.
-  - Unificación de acciones `Deshacer` y `Limpiar` mediante el componente compartido `EditActionBar` (`HapticButton` ghost compacto) en Escalas, Melódicos y Rítmicos.
-  - Reubicación del selector `Orbe Magnético / Río de afinación` en la parte superior de `IntonationScreen`.
+- **State management and architecture**: full migration from `flutter_riverpod` to **`flutter_commander` (`^1.1.0`)**, with granular per-file separation across `domain` (`entities`, `repositories`, `usecases`), `data` (`repositories`) and `presentation` (`commander`, `state`, `intents`, `effects`, `commands`) layers.
+- **UI consistency**:
+  - Reduced `OrganicCard` padding (`16px` horizontal × `14px` vertical) and tightened `HomeScreen` spacing.
+  - Unified `Undo` and `Clear` actions through the shared `EditActionBar` component (compact ghost `HapticButton`) across Scales, Melodic and Rhythm.
+  - Moved the `Magnetic Orb / Tuning River` selector to the top of `IntonationScreen`.
+  - The exercise settings button in `PracticeScaffold` is now icon-only, consistent with the back button.
+- **No mocked data**: peer challenges now start empty; the "Peer challenges" section on Home and the "Received and sent" list on Challenges are hidden when there are none.
 
 ### Fixed
-- Apagado automático del micrófono en `IntonationScreen` al reproducir la referencia sonora.
-- Protección en `LoadPracticeCommand` y `SetMasterVolumeCommand` para evitar bloqueos por ausencia de canales nativos de audio en entornos de test/headless.
-- Eliminación de overflow de 1px en tarjetas horizontales de `HomeScreen`.
+- Microphone now stops automatically in `IntonationScreen` when the reference tone plays.
+- Guarded `LoadPracticeCommand` and `SetMasterVolumeCommand` against missing native audio channels in test/headless environments.
+- Removed a 1px overflow in the horizontal cards of `HomeScreen`.
+- `ChallengeDetailScreen` no longer throws when a challenge code is not found; it shows a "Challenge not found" message instead.

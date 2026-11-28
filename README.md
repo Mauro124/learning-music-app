@@ -1,70 +1,70 @@
 # Learning Music App
 
-Aplicación móvil de **audioperceptiva y entrenamiento auditivo** desarrollada con **Flutter**, diseño orgánico (modo claro Arena y modo oscuro Carbón cálido), síntesis de audio polifónica PCM/WAV en tiempo real y detección de afinación vocal.
+A mobile **ear training and aural skills** app built with **Flutter**. It features a warm, organic design (light "Sand" and dark "Warm Charcoal" themes), real-time polyphonic PCM/WAV audio synthesis, and live vocal pitch detection.
 
 ---
 
-## Módulos principales
+## Training modules
 
-- **Dictados Melódicos**: frases de 1 a 3 voces sobre pentagrama interactivo, modos progresivo y composición libre.
-- **Dictados Rítmicos**: compases simples y compuestos (`2/4`, `3/4`, `4/4`, `6/8`, `9/8`, `12/8`), figuras y silencios reales (redonda a semicorchea + puntillo) e inicio tético, anacrúsico o acéfalo.
-- **Entonación Vocal**: detección de frecuencia en tiempo real (algoritmo YIN) con visualizadores **Orbe Magnético** y **Río de afinación**, más apagado automático del micrófono al reproducir referencias.
-- **Intervalos**: práctica auditiva, escritura en piano táctil continuo y lectura visual con series configurables (mínimo 10 intervalos).
-- **Escalas y Modos**: construcción interactiva de fórmulas por distancias (`T`, `ST`, `1½T`), control de velocidad de escucha (rápida/lenta) y práctica vocal guiada.
-- **Enlaces de Acordes**: progresiones armónicas a 4 voces con conducción de voces, cifrado romano en mayúsculas y selector de tonalidades mediante círculo de quintas con relativas.
-- **Metrónomo Espacial**: marcación visual de director (2, 3 y 4 tiempos) y subdivisión rítmica.
-- **Desafíos y Calendario**: creación e importación de dictados compartibles vía códigos/enlaces Base64URL y agenda de estudio con metas diarias y recordatorios locales.
+- **Melodic Dictation**: 1–3 voice phrases on an interactive staff, with progressive and free-composition modes.
+- **Rhythmic Dictation**: simple and compound meters (`2/4`, `3/4`, `4/4`, `6/8`, `9/8`, `12/8`), real note and rest figures (whole to sixteenth, plus dotted values), and thetic, anacrustic or acephalous starts.
+- **Vocal Intonation**: real-time pitch detection (YIN algorithm) with **Magnetic Orb** and **Tuning River** visualizers. The microphone is stopped automatically when the reference tone plays.
+- **Intervals**: ear identification, written answers on a touch piano, and visual reading, with configurable series (minimum of 10 intervals).
+- **Scales and Modes**: build scale formulas by distance (`T`, `ST`, `1½T`), adjustable listening speed (fast / slow) and guided vocal practice.
+- **Chord Progressions**: 4-voice progressions with voice leading, uppercase Roman numeral notation, and a circle-of-fifths key selector with relative keys.
+- **Spatial Metronome**: visual conductor patterns (2, 3 and 4 beats) and rhythmic subdivision.
+- **Challenges and Calendar**: create and import shareable dictations through Base64URL codes/links, plus a study agenda with daily goals and local reminders.
 
 ---
 
-## Arquitectura
+## Architecture
 
-El proyecto sigue **Clean Architecture (Feature-Driven)** y manejo de estado MVI con **`flutter_commander` (`^1.1.0`)**, separando entidades, repositorios, casos de uso, estados, intents, efectos y comandos en archivos individuales de responsabilidad única:
+The project follows **Clean Architecture (feature-driven)** with MVI state management through **`flutter_commander` (`^1.1.0`)**. Entities, repositories, use cases, states, intents, effects and commands live in separate single-responsibility files:
 
 ```text
 lib/
 ├── core/
-│   ├── ads/                  # Integración Google Mobile Ads
-│   ├── audio/                # Sintetizador PCM/WAV, AudioSynthService y detector YIN
-│   ├── di/                   # Contenedor ligero de servicios (AppServicesScope)
-│   ├── domain/               # Modelos y contratos transversales (MusicModule, Result)
-│   ├── music/                # Motor de teoría musical, escalas, acordes e intervalos
-│   ├── notifications/        # Recordatorios locales de práctica
-│   ├── router/               # Navegación declarativa con go_router
-│   ├── theme/                # Paleta orgánica, tipografía, espaciado y ThemeCommander
-│   └── widgets/              # Diseño atómico (OrganicCard, HapticButton, EditActionBar, PracticeScaffold)
+│   ├── ads/                  # Google Mobile Ads integration
+│   ├── audio/                # PCM/WAV synthesizer, AudioSynthService, YIN detector
+│   ├── di/                   # Lightweight service container (AppServicesScope)
+│   ├── domain/               # Shared models and contracts (MusicModule, Result)
+│   ├── music/                # Music theory engine: scales, chords, intervals
+│   ├── notifications/        # Local practice reminders
+│   ├── router/               # Declarative navigation with go_router
+│   ├── theme/                # Organic palette, typography, spacing, ThemeCommander
+│   └── widgets/              # Atomic design (OrganicCard, HapticButton, EditActionBar, PracticeScaffold)
 └── features/
     ├── calendar/             # domain / data / presentation (PracticeCommander)
     ├── challenges/           # domain / data / presentation (ChallengesCommander)
     ├── chords/               # domain / presentation
-    ├── home/                 # Inicio, Practicar y Splash
+    ├── home/                 # Home, Practice hub and Splash
     ├── intervals/            # domain / presentation
-    ├── intonation/           # presentation (Orbe Magnético y Río de afinación)
+    ├── intonation/           # presentation (Magnetic Orb and Tuning River)
     ├── melodic/              # domain / presentation
-    ├── metronome/            # presentation (Marcación espacial)
+    ├── metronome/            # presentation (spatial beat pattern)
     ├── rhythm/               # domain / presentation
     └── scales/               # domain / presentation
 ```
 
 ---
 
-## Stack tecnológico
+## Tech stack
 
-| Tecnología | Uso |
+| Technology | Purpose |
 |---|---|
-| Flutter / Dart `^3.12.0` | Framework UI multiplataforma |
-| `flutter_commander` `^1.1.0` | Manejo de estado MVI basado en Commands e Intents |
-| `go_router` `^14.8.1` | Navegación declarativa y rutas con shell persistente |
-| `audioplayers` `^6.1.0` | Reproducción de buffers PCM/WAV sintetizados |
-| `record` `^7.0.0` | Captura de audio PCM en vivo para afinación vocal |
-| `shared_preferences` `^2.5.2` | Persistencia local de progreso, metas, tema y desafíos |
-| `flutter_local_notifications` `^18.0.1` | Recordatorios programados de estudio |
-| `google_mobile_ads` `^9.0.0` | Banners e intersticiales |
-| `share_plus` `^10.1.4` | Compartir desafíos por código/enlace |
+| Flutter / Dart `^3.12.0` | Cross-platform UI framework |
+| `flutter_commander` `^1.1.0` | MVI state management based on Commands and Intents |
+| `go_router` `^14.8.1` | Declarative navigation with a persistent shell |
+| `audioplayers` `^6.1.0` | Playback of synthesized PCM/WAV buffers |
+| `record` `^7.0.0` | Live PCM audio capture for vocal pitch detection |
+| `shared_preferences` `^2.5.2` | Local persistence for progress, goals, theme and challenges |
+| `flutter_local_notifications` `^18.0.1` | Scheduled study reminders |
+| `google_mobile_ads` `^9.0.0` | Banner and interstitial ads |
+| `share_plus` `^10.1.4` | Sharing challenges via code/link |
 
 ---
 
-## Primeros pasos
+## Getting started
 
 ```bash
 flutter pub get
@@ -73,6 +73,6 @@ flutter test
 flutter run
 ```
 
-### Firma de release (Android)
+### Android release signing
 
-Los secretos de firma (`android/key.properties`, `*.jks`, `*.keystore`) están excluidos del repositorio mediante `.gitignore`. Para generar un bundle de producción local, configura `android/key.properties` con tu keystore antes de compilar.
+Signing secrets (`android/key.properties`, `*.jks`, `*.keystore`) are excluded from the repository via `.gitignore`. To build a production bundle locally, configure `android/key.properties` with your own keystore before building.
